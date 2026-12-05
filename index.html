@@ -178,19 +178,134 @@
       letter-spacing: -0.02em;
     }
 
-    /* Foto / GIF acompanhando a rolagem bem rente ao canto inferior direito */
-    .hero-gif {
+    /* Contêiner do GIF + Balão QR Code do Instagram no canto inferior direito */
+    .hero-gif-wrapper {
       position: fixed;
       bottom: 0;
       right: 0;
+      z-index: 1002;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .hero-gif-link {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero-gif {
       height: 120px;
       width: auto;
       max-width: 135px;
       object-fit: contain;
       display: block;
-      pointer-events: none;
-      z-index: 997;
       background: transparent;
+      transition: transform 0.25s ease;
+    }
+
+    .hero-gif-wrapper:hover .hero-gif {
+      transform: scale(1.05);
+    }
+
+    /* Balão flutuante com QR Code para o Instagram */
+    .instagram-qr-balloon {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      right: 12px;
+      width: 215px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 14px 14px 12px 14px;
+      box-shadow: 0 18px 40px rgba(7, 30, 70, 0.34);
+      border: 2px solid #e1306c;
+      text-align: center;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.95);
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1005;
+    }
+
+    /* Ponteiro triangular do balão apontando para o GIF */
+    .instagram-qr-balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      right: 38px;
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-right: 2px solid #e1306c;
+      border-bottom: 2px solid #e1306c;
+      transform: rotate(45deg);
+    }
+
+    .hero-gif-wrapper:hover .instagram-qr-balloon,
+    .hero-gif-wrapper:focus-within .instagram-qr-balloon,
+    .hero-gif-wrapper.show-qr .instagram-qr-balloon {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .qr-balloon-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #c13584;
+      margin-bottom: 8px;
+    }
+
+    .qr-balloon-header svg {
+      width: 16px;
+      height: 16px;
+      fill: #e1306c;
+      flex-shrink: 0;
+    }
+
+    .qr-code-box {
+      background: #fff5f8;
+      border: 1px solid #fbcfe8;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .qr-code-box img {
+      width: 148px;
+      height: 148px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-balloon-handle {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #071e46;
+      display: block;
+    }
+
+    .qr-balloon-cta {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      padding: 4px 12px;
+      border-radius: 20px;
     }
 
     .hero p {
@@ -1072,8 +1187,17 @@
       .hero-gif {
         height: 92px;
         max-width: 105px;
-        bottom: 0;
-        right: 0;
+      }
+
+      .instagram-qr-balloon {
+        width: 188px;
+        right: 8px;
+        padding: 11px;
+      }
+
+      .qr-code-box img {
+        width: 124px;
+        height: 124px;
       }
 
       .stack-carousel {
@@ -1116,7 +1240,7 @@
 
     @media print {
       header, .hero, .services, .contact-section, footer,
-      .btn-login-trigger, .whatsapp-float, .hero-gif,
+      .btn-login-trigger, .whatsapp-float, .hero-gif-wrapper,
       #loginModal, .budget-section-box, .budget-actions-bar,
       .budget-modal-header {
         display: none !important;
@@ -1197,8 +1321,24 @@
 
   </section>
 
-  <!-- Foto acompanhando a rolagem no canto inferior direito acima do botão do WhatsApp -->
-  <img src="fernando.gif" alt="Fernando animação" class="hero-gif">
+  <!-- GIF no canto inferior direito com balão de QR Code para o Instagram ao passar o mouse -->
+  <div class="hero-gif-wrapper" id="heroGifWrapper">
+    <a href="https://www.instagram.com/pherdinando_santos/" class="instagram-qr-balloon" target="_blank" rel="noopener" title="Abrir Instagram @pherdinando_santos">
+      <div class="qr-balloon-header">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        <span>Siga no Instagram</span>
+      </div>
+      <div class="qr-code-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=071e46&bgcolor=ffffff&data=https%3A%2F%2Fwww.instagram.com%2Fpherdinando_santos%2F" alt="QR Code Instagram @pherdinando_santos">
+      </div>
+      <span class="qr-balloon-handle">@pherdinando_santos</span>
+      <span class="qr-balloon-cta">Aponte a câmera ou clique</span>
+    </a>
+
+    <a href="https://www.instagram.com/pherdinando_santos/" class="hero-gif-link" target="_blank" rel="noopener" title="Visitar Instagram @pherdinando_santos">
+      <img src="fernando.gif" alt="Fernando animação - Instagram" class="hero-gif">
+    </a>
+  </div>
 
   <!-- Grade de Serviços -->
   <section class="services">
@@ -1539,6 +1679,19 @@
       }
     });
 
+    // Suporte para abrir o balão do QR Code ao tocar no GIF em telas móveis
+    const heroGifWrapper = document.getElementById('heroGifWrapper');
+    if (heroGifWrapper) {
+      heroGifWrapper.addEventListener('touchstart', () => {
+        heroGifWrapper.classList.add('show-qr');
+      }, { passive: true });
+      document.addEventListener('touchstart', (e) => {
+        if (!heroGifWrapper.contains(e.target)) {
+          heroGifWrapper.classList.remove('show-qr');
+        }
+      }, { passive: true });
+    }
+
     // Capturar logo carregado em Data URL (base64) para funcionar também dentro do PDF
     const siteHeaderLogo = document.getElementById('siteHeaderLogo');
     const quoteLogoImg = document.getElementById('quoteLogoImg');
@@ -1563,7 +1716,6 @@
           }
         }
       } catch (err) {
-        // Caso o navegador bloqueie canvas por origem local (file://), faz fallback via fetch
         fetch(siteHeaderLogo.src)
           .then(res => res.blob())
           .then(blob => {
@@ -2064,7 +2216,6 @@
         const logoSize = 18;
         const logoGap = 5;
 
-        // Reserva o espaço da logo à esquerda antes de desenhar qualquer texto
         const logoAsset = await resolveLogoAsset();
         let textStartX = margin + logoSize + logoGap;
 
